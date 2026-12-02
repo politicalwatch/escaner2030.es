@@ -259,13 +259,15 @@ function saveResult() {
       const name = Swal.getPopup().querySelector('#scan-name').value;
       const expiry = Swal.getPopup().querySelector('#scan-expiration').value;
 
-      if (!name || !expiry) {
+      if (!name.trim() || !expiry) {
         Swal.showValidationMessage('Por favor, rellena el formulario');
+        return false;
       }
       return { name, expiry };
     },
   })
-    .then(({ value }) => {
+    .then(({ isConfirmed, value }) => {
+      if (!isConfirmed) return;
       api
         .saveScanned(value.name, value.expiry, excerptText.value, result.value)
         .then((response) => {
