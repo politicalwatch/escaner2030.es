@@ -1,2 +1,26 @@
+# Dependencies are installed inside the image
 node_modules
+
+# Local env files. The build uses the committed .env.escaner2030 / .env.scanner2030
+.env
 .env.production
+.env.local
+.env.*.local
+
+# Build output and repo metadata
+dist
+.git
+.github
+.DS_Store
+
+# Tests and tooling the image build doesn't use
+e2e
+tests
+run-e2e-tests.sh
+eslint.config.js
+.prettierrc.js
+
+# Deployment files
+Dockerfile-*
+docker-compose*.yml
+nginx-default.conf
