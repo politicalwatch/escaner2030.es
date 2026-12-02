@@ -33,8 +33,7 @@
               />
               <small class="u-color-secondary">{{
                 t('scanner.form.weight')
-              }}</small
-              ><br />
+              }}</small><br />
               <small class="u-color-secondary">pdf, txt, doc, docx, pptx</small>
             </label>
           </div>

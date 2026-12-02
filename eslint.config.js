@@ -6,7 +6,8 @@ import globals from 'globals';
 const isProduction = process.env.NODE_ENV === 'production';
 
 export default [
-  { ignores: ['dist/**', 'e2e/**', 'public/**'] },
+  // src/scanned holds example scan results as data
+  { ignores: ['dist/**', 'e2e/**', 'public/**', 'src/scanned/**'] },
   js.configs.recommended,
   ...pluginVue.configs['flat/essential'],
   prettierConfig,
@@ -17,6 +18,13 @@ export default [
     rules: {
       'no-console': isProduction ? 'error' : 'off',
       'no-debugger': isProduction ? 'error' : 'off',
+    },
+  },
+  {
+    // Route views are only referenced from the router, never as HTML-like tags
+    files: ['src/views/**/*.vue'],
+    rules: {
+      'vue/multi-word-component-names': 'off',
     },
   },
   {
