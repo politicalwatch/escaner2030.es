@@ -1,24 +1,22 @@
 <template>
   <div id="app">
-    <transition name="fade" mode="out-in">
-      <div>
-        <tipi-navbar
-          v-if="locale === 'es'"
-          pre-image="/img/multicolor.jpg"
-          :links="MENU"
-          :logo="LOGO"
-        />
-        <tipi-navbar
-          v-else
-          pre-image="/img/multicolor.jpg"
-          :links="MENU"
-          :logo="LOGO"
-          :disclaimerLink="DISCLAIMER"
-        />
-        <router-view />
-        <footer-block />
-      </div>
-    </transition>
+    <div>
+      <tipi-navbar
+        v-if="locale === 'es'"
+        pre-image="/img/multicolor.jpg"
+        :links="MENU"
+        :logo="LOGO"
+      />
+      <tipi-navbar
+        v-else
+        pre-image="/img/multicolor.jpg"
+        :links="MENU"
+        :logo="LOGO"
+        :disclaimerLink="DISCLAIMER"
+      />
+      <router-view />
+      <footer-block />
+    </div>
   </div>
 </template>
 

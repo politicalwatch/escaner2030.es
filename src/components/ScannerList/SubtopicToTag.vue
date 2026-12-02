@@ -86,60 +86,62 @@
     </g>
 
     <!-- expansion on click -->
-    <g
-      v-for="tag in group.children"
-      :transform="`translate(0, ${tag.y})`"
-      v-if="group.expanded"
-      :class="getClassesForHoveredTag(tag)"
-    >
-      <text
-        class="text-label"
-        :x="positions.label"
-        y="-4"
-        @mouseover="onMouseOver(tag)"
-        @mouseleave="onMouseLeave()"
-      >
-        {{ tag.tag }}
-      </text>
-      <path :d="getPathForIndex(tag)" class="link"></path>
-      <line
-        :x1="positions.label"
-        y1="0"
-        :x2="availableWidth"
-        y2="0"
-        stroke="#eee"
-        stroke-width="1"
-      ></line>
+    <template v-if="group.expanded">
       <g
-        class="tagCount"
-        :transform="`translate(${availableWidth - interTopicPosition},${0})`"
+        v-for="tag in group.children"
+        :key="tag.tag"
+        :transform="`translate(0, ${tag.y})`"
+        :class="getClassesForHoveredTag(tag)"
       >
-        <circle
-          class="outline"
-          :r="interTopicPosition"
-          :cx="0"
-          :cy="0"
+        <text
+          class="text-label"
+          :x="positions.label"
+          y="-4"
           @mouseover="onMouseOver(tag)"
           @mouseleave="onMouseLeave()"
-        ></circle>
-        <circle
-          class="normal"
-          :r="radiusScale(tag.times)"
-          :cx="0"
-          :cy="0"
-        ></circle>
-
-        <text
-          :x="0"
-          :y="0.5"
-          fill="white"
-          text-anchor="middle"
-          dominant-baseline="middle"
         >
-          {{ tag.times }}
+          {{ tag.tag }}
         </text>
+        <path :d="getPathForIndex(tag)" class="link"></path>
+        <line
+          :x1="positions.label"
+          y1="0"
+          :x2="availableWidth"
+          y2="0"
+          stroke="#eee"
+          stroke-width="1"
+        ></line>
+        <g
+          class="tagCount"
+          :transform="`translate(${availableWidth - interTopicPosition},${0})`"
+        >
+          <circle
+            class="outline"
+            :r="interTopicPosition"
+            :cx="0"
+            :cy="0"
+            @mouseover="onMouseOver(tag)"
+            @mouseleave="onMouseLeave()"
+          ></circle>
+          <circle
+            class="normal"
+            :r="radiusScale(tag.times)"
+            :cx="0"
+            :cy="0"
+          ></circle>
+
+          <text
+            :x="0"
+            :y="0.5"
+            fill="white"
+            text-anchor="middle"
+            dominant-baseline="middle"
+          >
+            {{ tag.times }}
+          </text>
+        </g>
       </g>
-    </g>
+    </template>
   </g>
 </template>
 

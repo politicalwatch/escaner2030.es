@@ -58,7 +58,7 @@ export default {
        */
       if (!this.result.tags) return;
 
-      const tags = this.result.tags
+      const tags = [...this.result.tags]
         .sort((a, b) => b.times - a.times)
         .slice(0, this.maxResults);
 

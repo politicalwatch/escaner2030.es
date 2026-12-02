@@ -57,7 +57,7 @@ export default {
           item.percent = Math.floor((d.times / totaltags) * 100);
           return item;
         })
-        .sort((d) => d.times)
+        .sort((a, b) => b.times - a.times)
         .slice(0, this.limitRows);
     },
   },

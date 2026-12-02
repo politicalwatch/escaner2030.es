@@ -24,7 +24,10 @@
       </div>
     </div>
     <div class="filters-list">
-      <div v-for="clickedElement in clickedArray">
+      <div
+        v-for="clickedElement in clickedArray"
+        :key="`${clickedElement.level}-${clickedElement.name}`"
+      >
         <span
           class="pill"
           :style="{ backgroundColor: getColorForTopic(clickedElement.name) }"
@@ -73,6 +76,7 @@
         <g :transform="`translate(${0}, ${POSITIONS.interTopic / 2})`">
           <SubtopicToTag
             v-for="group in allSubtopicsWithTags"
+            :key="group.groupTagLabel"
             :group="group"
             :styles="styles"
             :availableWidth="availableWidth"
@@ -86,23 +90,24 @@
           ></SubtopicToTag>
         </g>
       </g>
-      <g
-        v-if="selectedTab === 'etiquetas'"
-        v-for="group in tagsGroupedByName"
-        :key="group.groupTagLabel"
-        :transform="`translate(0, ${group.y})`"
-      >
-        <TagToSubtopicElement
-          v-if="availableWidth !== null"
-          :group="group"
-          :styles="styles"
-          :availableWidth="availableWidth"
-          :interTopicPosition="POSITIONS.interTopic"
-          :radius="radiusScale(group.times)"
-          :mouseOverElement="mouseOverElement"
-          @update:mouseOverElement="emits('update:mouseOverElement', $event)"
-        ></TagToSubtopicElement>
-      </g>
+      <template v-if="selectedTab === 'etiquetas'">
+        <g
+          v-for="group in tagsGroupedByName"
+          :key="group.groupTagLabel"
+          :transform="`translate(0, ${group.y})`"
+        >
+          <TagToSubtopicElement
+            v-if="availableWidth !== null"
+            :group="group"
+            :styles="styles"
+            :availableWidth="availableWidth"
+            :interTopicPosition="POSITIONS.interTopic"
+            :radius="radiusScale(group.times)"
+            :mouseOverElement="mouseOverElement"
+            @update:mouseOverElement="emits('update:mouseOverElement', $event)"
+          ></TagToSubtopicElement>
+        </g>
+      </template>
     </svg>
     <a
       href="#"
