@@ -3,7 +3,7 @@ import App from './App.vue';
 import router from '@/router';
 import { createPinia } from 'pinia';
 import { createI18n } from 'vue-i18n';
-import VueGtag from 'vue-gtag';
+import { configure as configureGtag } from 'vue-gtag';
 import messages from '@/i18n/messages';
 
 const i18n = createI18n({
@@ -16,13 +16,11 @@ const app = createApp(App);
 app.use(i18n);
 app.use(router);
 app.use(createPinia());
-app.use(
-  VueGtag,
-  {
-    config: { id: import.meta.env.VITE_GA_ID },
-    boootstrap: false,
-  },
-  router
-);
+// Google Analytics is loaded by the cookie banner once the visitor accepts (footer-block.vue).
+configureGtag({
+  tagId: import.meta.env.VITE_GA_ID,
+  initMode: 'manual',
+  pageTracker: { router },
+});
 
 app.mount('#app');

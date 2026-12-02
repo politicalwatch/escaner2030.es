@@ -33,7 +33,7 @@ export default {
   annotate(text, file) {
     let formData = new FormData();
     formData.append('text', text);
-    formData.append('file', file);
+    if (file) formData.append('file', file);
     formData.append('knowledgebase', kb);
 
     return axios.post(getEndpoint(), formData);

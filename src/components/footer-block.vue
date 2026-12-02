@@ -72,9 +72,24 @@
 <script>
 import VueCookieAcceptDecline from 'vue-cookie-accept-decline';
 import 'vue-cookie-accept-decline/dist/vue-cookie-accept-decline.css';
-import { bootstrap } from 'vue-gtag';
+import { addGtag, consent } from 'vue-gtag';
 
 import { TipiIcon } from '@politicalwatch/tipi-uikit';
+
+let analyticsLoaded = false;
+
+// Google Analytics is only loaded after the visitor accepts cookies.
+function enableAnalytics() {
+  if (analyticsLoaded) return;
+  analyticsLoaded = true;
+  consent('default', { ad_storage: 'granted', analytics_storage: 'granted' });
+  addGtag();
+}
+
+function disableAnalytics() {
+  if (!analyticsLoaded) return;
+  consent('update', { ad_storage: 'denied', analytics_storage: 'denied' });
+}
 
 export default {
   name: 'footer-block',
@@ -84,37 +99,10 @@ export default {
   },
   methods: {
     cookieStatus: (val) => {
-      // console.log('Cookie status: ' + val);
-      if (val === 'decline' || val == null) {
-        if (gtag) {
-          gtag('consent', 'default', {
-            ad_storage: 'denied',
-            analytics_storage: 'denied',
-          });
-        }
-      } else if (val === 'accept') {
-        bootstrap().then(() => {
-          gtag('consent', 'update', {
-            ad_storage: 'granted',
-            analytics_storage: 'granted',
-          });
-        });
-      }
+      if (val === 'accept') enableAnalytics();
     },
-    cookieClickedAccept: () => {
-      bootstrap().then(() => {
-        gtag('consent', 'update', {
-          ad_storage: 'granted',
-          analytics_storage: 'granted',
-        });
-      });
-    },
-    cookieClickedDecline: () => {
-      gtag('consent', 'default', {
-        ad_storage: 'denied',
-        analytics_storage: 'denied',
-      });
-    },
+    cookieClickedAccept: () => enableAnalytics(),
+    cookieClickedDecline: () => disableAnalytics(),
   },
 };
 </script>
