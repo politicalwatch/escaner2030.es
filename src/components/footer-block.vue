@@ -87,8 +87,28 @@ function enableAnalytics() {
 }
 
 function disableAnalytics() {
-  if (!analyticsLoaded) return;
-  consent('update', { ad_storage: 'denied', analytics_storage: 'denied' });
+  if (analyticsLoaded) {
+    consent('update', { ad_storage: 'denied', analytics_storage: 'denied' });
+  }
+  removeAnalyticsCookies();
+}
+
+// GA sets its cookies on the registrable domain (`.escaner2030.es`), so every
+// domain level is cleared, not just the current host.
+function removeAnalyticsCookies() {
+  const names = document.cookie
+    .split(';')
+    .map((cookie) => cookie.split('=')[0].trim())
+    .filter((name) => name === '_ga' || name.startsWith('_ga_'));
+  const labels = location.hostname.split('.');
+  const domains = labels.map((_, index) => labels.slice(index).join('.'));
+
+  for (const name of names) {
+    document.cookie = `${name}=; Max-Age=0; path=/`;
+    for (const domain of domains) {
+      document.cookie = `${name}=; Max-Age=0; path=/; domain=${domain}`;
+    }
+  }
 }
 
 export default {
@@ -98,8 +118,11 @@ export default {
     TipiIcon,
   },
   methods: {
+    // Also runs on load: without consent (declined or not answered yet),
+    // GA cookies left by earlier visits are removed.
     cookieStatus: (val) => {
       if (val === 'accept') enableAnalytics();
+      else disableAnalytics();
     },
     cookieClickedAccept: () => enableAnalytics(),
     cookieClickedDecline: () => disableAnalytics(),
