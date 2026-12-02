@@ -13,7 +13,6 @@
   "dependencies": {
     "@politicalwatch/tipi-uikit": "^1.11.1",
     "axios": "^1.5.1",
-    "core-js": "^3.32.2",
     "d3": "^7.8.5",
     "pinia": "^4.1.0",
     "save-svg-as-png": "^1.4.17",
@@ -30,7 +29,6 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@vitejs/plugin-legacy": "^8.2.4",
     "@vitejs/plugin-vue": "^6.1.1",
     "@vue/eslint-config-prettier": "^10.0.0",
     "@vue/test-utils": "^2.4.1",
@@ -42,7 +40,6 @@
     "prettier": "^3.0.3",
     "sass": "^1.67.0",
     "stylelint": "^18.2.0",
-    "terser": "^5.14.2",
     "vite": "^8.4.1",
     "vitest": "^5.1.2",
     "vue-eslint-parser": "^10.5.1"
