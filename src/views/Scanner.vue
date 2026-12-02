@@ -225,6 +225,18 @@ function getAsyncResults(taskID) {
     });
 }
 
+// Falls back to copying from the popup's input where the Clipboard API is
+// unavailable (pages served over plain http, older browsers).
+async function copyToClipboard(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const input = document.getElementById('url-to-copy');
+    input.select();
+    document.execCommand('copy');
+  }
+}
+
 function saveResult() {
   Swal.fire({
     focusConfirm: true,
@@ -257,23 +269,18 @@ function saveResult() {
       api
         .saveScanned(value.name, value.expiry, excerptText.value, result.value)
         .then((response) => {
+          const url = `${window.location.origin}/scanner/${response.data.id}`;
           Swal.fire({
             title: 'Guardado!',
-            text: 'Texto escaneado guardado satisfactoriamente',
             html:
               '<p>Texto escaneado guardado satisfactoriamente</p>' +
-              `<input id="url-to-copy" value="${window.location.origin}/scanner/${response.data.id}" readonly />`,
+              `<input id="url-to-copy" value="${url}" readonly />`,
             focusConfirm: false,
-            confirmButtonClass: 'clipboard-button',
             confirmButtonText: 'Copiar enlace y continuar',
             confirmButtonAriaLabel: 'Copiar enlace y continuar',
             confirmButtonColor: '#d64949',
-            type: 'success',
-            onOpen: () => {
-              const clipboard = new ClipboardJS('.clipboard-button', {
-                target: () => document.getElementById('url-to-copy'),
-              });
-            },
+            icon: 'success',
+            preConfirm: () => copyToClipboard(url),
           }).then(() => {
             scanned.value.title = response.data.title;
             scanned.value.excerpt = response.data.excerpt;
@@ -294,7 +301,7 @@ function saveResult() {
               : 'Error al guardar el texto escaneado',
             text: 'Intentalo de nuevo más tarde',
             focusConfirm: false,
-            type: 'error',
+            icon: 'error',
           });
         });
     })
