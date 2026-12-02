@@ -54,7 +54,7 @@
       :x="positions.label"
       class="text-normal"
       @mouseover="onMouseOver(group)"
-      @mouseleave="onMouseLeave(group)"
+      @mouseleave="onMouseLeave()"
     >
       {{ IdAndName.name }}
     </text>
@@ -87,7 +87,7 @@
 
     <!-- expansion on click -->
     <g
-      v-for="(tag, index2) in group.children"
+      v-for="tag in group.children"
       :transform="`translate(0, ${tag.y})`"
       v-if="group.expanded"
       :class="getClassesForHoveredTag(tag)"
@@ -97,11 +97,11 @@
         :x="positions.label"
         y="-4"
         @mouseover="onMouseOver(tag)"
-        @mouseleave="onMouseLeave(tag)"
+        @mouseleave="onMouseLeave()"
       >
         {{ tag.tag }}
       </text>
-      <path :d="getPathForIndex(tag, index2)" class="link"></path>
+      <path :d="getPathForIndex(tag)" class="link"></path>
       <line
         :x1="positions.label"
         y1="0"
@@ -120,7 +120,7 @@
           :cx="0"
           :cy="0"
           @mouseover="onMouseOver(tag)"
-          @mouseleave="onMouseLeave(tag)"
+          @mouseleave="onMouseLeave()"
         ></circle>
         <circle
           class="normal"
@@ -144,16 +144,8 @@
 </template>
 
 <script setup>
-import { computed, isReactive, ref } from 'vue';
-import {
-  linkHorizontal,
-  scaleSqrt,
-  scaleLinear,
-  symbol,
-  symbolPlus,
-  line,
-  isoFormat,
-} from 'd3';
+import { computed, ref } from 'vue';
+import { linkHorizontal, scaleSqrt, scaleLinear, symbol, symbolPlus } from 'd3';
 const props = defineProps({
   group: {
     type: Object,
@@ -227,9 +219,6 @@ const emits = defineEmits([
 function expandMe() {
   emits('expandSubtopic', props.group);
 }
-function hoveredMe() {
-  hovered.value = true;
-}
 // aux:
 function getColorForTopic(topic) {
   return props.styles.topics[topic].color ?? 'black';
@@ -239,7 +228,7 @@ const link = linkHorizontal()
   .x((d) => d.x)
   .y((d) => d.y);
 
-function getPathForIndex(tag, index) {
+function getPathForIndex(tag) {
   const endingPoint = {
     x: positions.label,
     y: 0,
@@ -268,7 +257,7 @@ function onMouseOver(d) {
     source: 'radial',
   });
 }
-function onMouseLeave(d) {
+function onMouseLeave() {
   hovered.value = false;
   emits('update:mouseOverElement', null);
 }

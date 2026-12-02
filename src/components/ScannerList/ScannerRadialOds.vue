@@ -10,7 +10,7 @@
           :stroke="d.depth === 3 ? '#fff' : 'transparent'"
           :class="`depth-` + d.depth + ' ' + getClassesForHovered(d)"
           @mouseover="onMouseOver($event, d)"
-          @mouseleave="onMouseOut($event, null)"
+          @mouseleave="onMouseOut()"
           @click="onClick($event, d)"
         ></path>
         <text
@@ -104,8 +104,6 @@ const props = defineProps({
     default: () => [],
   },
 });
-
-const margin = 40;
 
 const emits = defineEmits(['update:mouseOverElement', 'update:clickedElement']);
 
@@ -207,7 +205,7 @@ const dataHierarchy = computed(() => {
   const newroot = d3.hierarchy(odsRoot).sum((d) => d.value);
 
   // we are creating a sunburst chart and we want to add the init and end radius to each element in the hierarchy
-  const partition = d3.partition().size([2 * Math.PI, radius.level3]);
+  const partition = d3.partition().size([2 * Math.PI, radius.value.level3]);
   partition(newroot);
 
   return newroot;
@@ -250,18 +248,6 @@ function showText(d) {
   return d.x1 - d.x0 > 0.2;
 }
 
-const x = computed(() =>
-  d3
-    .scaleBand()
-    .domain(dataHierarchy.value.map((d) => d.tag))
-    .range([0, 2 * Math.PI])
-    .align(0)
-);
-
-const y = computed(() =>
-  d3.scaleRadial().domain([0, 1]).range([radius.inner, outerRadius.value])
-);
-
 // interactivity
 const selectedSubtopic = ref(null);
 const tooltipPosition = ref({ x: 0, y: 0 });
@@ -287,7 +273,7 @@ function getRealPosition(x, y) {
   if (y + tooltipHeight > windowHeight) y = windowHeight - tooltipHeight;
   return { x, y };
 }
-function onMouseOut(event, d) {
+function onMouseOut() {
   selectedSubtopic.value = null;
   emits('update:mouseOverElement', null);
 }
@@ -315,7 +301,6 @@ function getClassesForHovered(d) {
   }
   // clicked
   if (props.clickedArray.length) {
-    const clickedArray = props.clickedArray;
     for (let i = 0; i < props.clickedArray.length; i++) {
       const clickedElement = props.clickedArray[i];
       const clickedLevel = clickedElement.level;

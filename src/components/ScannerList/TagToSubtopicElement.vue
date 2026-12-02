@@ -7,7 +7,7 @@
         :cx="interTopicPosition"
         :cy="interTopicPosition"
         @mouseover="onMouseOver(group)"
-        @mouseleave="onMouseLeave(group)"
+        @mouseleave="onMouseLeave()"
       ></circle>
       <circle
         class="normal"
@@ -31,7 +31,7 @@
       :x="interTopicPosition * 3"
       :y="interTopicPosition - 6"
       @mouseover="onMouseOver(group)"
-      @mouseleave="onMouseLeave(group)"
+      @mouseleave="onMouseLeave()"
       class="text-label"
     >
       {{
@@ -60,7 +60,7 @@
         :y="subtopic.y"
         text-anchor="start"
         @mouseover="onMouseOver(subtopic)"
-        @mouseleave="onMouseLeave(group)"
+        @mouseleave="onMouseLeave()"
       >
         {{ subtopic.subtopic }}
       </text>
@@ -143,7 +143,7 @@ function onMouseOver(d) {
     source: 'radial',
   });
 }
-function onMouseLeave(d) {
+function onMouseLeave() {
   hovered.value = false;
   emits('update:mouseOverElement', null);
 }

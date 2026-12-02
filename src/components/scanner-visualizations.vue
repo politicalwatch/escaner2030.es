@@ -67,14 +67,11 @@
 </template>
 
 <script>
-import { TipiMessage, TipiCsvDownload } from '@politicalwatch/tipi-uikit';
+import { TipiMessage } from '@politicalwatch/tipi-uikit';
 import ScannerWordsCloud from '@/components/scanner-wordscloud.vue';
-import ScannerSunburst from '@/components/scanner-sunburst.vue';
 import ScannerBarchart from '@/components/scanner-barchart.vue';
 import ScannerTable from '@/components/scanner-table.vue';
-import ScannerLegend from '@/components/scanner-legend.vue';
 import ScannerListVizContainer from '@/components/ScannerList/ScannerListVizContainer.vue';
-import Multiselect from 'vue-multiselect';
 import preScannedTexts from '@/scanned';
 import config from '@/config';
 import JsonExcel from 'vue-json-excel3';
@@ -84,14 +81,10 @@ export default {
   name: 'ScannerVisualizations',
   components: {
     TipiMessage,
-    TipiCsvDownload,
     ScannerWordsCloud,
-    ScannerSunburst,
     ScannerBarchart,
     ScannerTable,
-    ScannerLegend,
     ScannerListVizContainer,
-    Multiselect,
     JsonExcel,
   },
   props: {

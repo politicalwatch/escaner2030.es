@@ -13,7 +13,7 @@
         }"
         :class="getClassesForHovered(d, i + 1)"
         @mouseover="onMouseOver(d)"
-        @mouseleave="onMouseLeave(d)"
+        @mouseleave="onMouseLeave()"
         @click="onClick(d)"
       ></div>
     </div>
@@ -79,7 +79,7 @@ export default {
         source: 'ods',
       });
     },
-    onMouseLeave(d) {
+    onMouseLeave() {
       this.$emit('update:mouseOverElement', null);
     },
     onClick(d) {

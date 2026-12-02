@@ -10,7 +10,7 @@ const state = () => {
 const getters = {};
 
 const actions = {
-  getTopics(context) {
+  getTopics() {
     api
       .getTopics()
       .then((response) => {

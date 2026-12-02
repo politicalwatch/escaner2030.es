@@ -74,8 +74,6 @@ import VueCookieAcceptDecline from 'vue-cookie-accept-decline';
 import 'vue-cookie-accept-decline/dist/vue-cookie-accept-decline.css';
 import { addGtag, consent } from 'vue-gtag';
 
-import { TipiIcon } from '@politicalwatch/tipi-uikit';
-
 let analyticsLoaded = false;
 
 // Google Analytics is only loaded after the visitor accepts cookies.
@@ -115,7 +113,6 @@ export default {
   name: 'footer-block',
   components: {
     VueCookieAcceptDecline,
-    TipiIcon,
   },
   methods: {
     // Also runs on load: without consent (declined or not answered yet),

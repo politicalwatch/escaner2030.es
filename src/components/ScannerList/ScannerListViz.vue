@@ -72,7 +72,7 @@
 
         <g :transform="`translate(${0}, ${POSITIONS.interTopic / 2})`">
           <SubtopicToTag
-            v-for="(group, index) in allSubtopicsWithTags"
+            v-for="group in allSubtopicsWithTags"
             :group="group"
             :styles="styles"
             :availableWidth="availableWidth"
@@ -88,7 +88,7 @@
       </g>
       <g
         v-if="selectedTab === 'etiquetas'"
-        v-for="(group, index) in tagsGroupedByName"
+        v-for="group in tagsGroupedByName"
         :key="group.groupTagLabel"
         :transform="`translate(0, ${group.y})`"
       >
@@ -383,7 +383,7 @@ function getColorForTopic(topic) {
 // interactivity:
 const selectedTag = ref(null);
 const selectedSubtopic = ref(null);
-watch(selectedTag, (newValue, oldValue) => {
+watch(selectedTag, (newValue) => {
   if (newValue === null) {
     emits('selectedTag', null);
     return;
@@ -394,7 +394,7 @@ watch(selectedTag, (newValue, oldValue) => {
     );
   }
 });
-watch(selectedSubtopic, (newValue, oldValue) => {
+watch(selectedSubtopic, (newValue) => {
   if (newValue === null) {
     emits('update:globalSelectedSubtopic', null);
     return;
